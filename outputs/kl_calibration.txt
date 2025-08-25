@@ -1,0 +1,5 @@
+Method=kl
+Warmup_B=30, Drift_onset=100
+Pre-drift samples=4
+Mean_pre=15.276192, Std_pre=2.138027
+Suggested_threshold=mean+3.0*std = 21.690274

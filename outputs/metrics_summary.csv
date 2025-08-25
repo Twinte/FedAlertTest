@@ -1,0 +1,2 @@
+warmup_B,drift_onset,FAR_pre_drift,detection_delay_rounds,confirmation_delay_rounds,total_triggers,total_confirmations,stage2_runs,mean_rhat_pre,mean_rhat_post
+31,100,0.058823529411764705,0,40,17,4,17,0.30823529411764705,0.8142574257425741

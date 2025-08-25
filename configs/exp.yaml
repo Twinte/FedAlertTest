@@ -1,0 +1,64 @@
+# === Core ===
+seed: 42
+rounds: 200
+num_clients: 50
+fit_fraction: 0.5
+n_features: 20
+samples_per_client: 400
+
+# === Local training ===
+local_epochs: 1
+lr: 0.05
+batch: 64
+hidden: 32
+
+# === Trigger (Stage-1) ===
+trigger:
+  kind: hoeffding     # hoeffding | cusum
+  warmup_B: 30
+  alpha_FAR: 0.005    # Lower FAR for faster Stage-1 alerts
+alpha_FAR_cohort: 0.003 # Stricter for cohort-level Stage-1 alerts
+
+# === Privacy ===
+ldp_q: 0.0
+client_z: 2.0           # tau_k = mu + z*sigma
+
+# === Stage-2 (data-free) ===
+update_dim: 128
+stage2_sketch: 24
+baseline_max: 300
+stage2_ed_thresh: 0.30
+
+# === Cooldowns ===
+cooldown_rounds: 8
+confirm_cooldown: 12
+
+# === Cohorts and staggered drift ===
+cohorts:
+  count: 3
+  proportions: [0.45, 0.35, 0.20]
+  drift:
+    - { round: 100, cohorts: [0], feature_shift: 0.7, label_flip_p: 0.0 }
+    - { round: 150, cohorts: [2], feature_shift: 0.8, label_flip_p: 0.0 }
+
+# === Participation gates ===
+min_part_global: 12          # Require at least 12 clients to evaluate Stage-2 globally
+min_part_cohort: 6           # Require at least 6 clients from a cohort to evaluate Stage-2 for that cohort
+
+# === Stage-2 method (KL threshold adjustments) ===
+stage2_method: kl
+stage2_kl_thresh: 20.5  # Adjusted KL threshold (previously 20.1 after calibration)
+
+# === Auto-calibration settings (to keep a reference) ===
+stage2_calibrate: true
+stage2_calib:
+  mode: percentile  # Still using percentile method
+  low_pct: 99.0
+  high_pct: 99.7   # Increased high threshold to reduce premature confirmations
+  k_sigma_low: 2.5
+  k_sigma_high: 3.0
+  bootstrap_B: 200
+
+stage2_confirm_policy:
+  mode: 1x_high_or_2x_low    # confirm if (KL>high once) OR (KL>low in >=2 of W)
+  window: 2                  # W rounds
