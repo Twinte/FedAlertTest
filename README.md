@@ -28,3 +28,4 @@ Outputs:
 ## Notes
 - This uses a **single-process** simulation (not Flower’s multi-process engine) to keep it simple and reproducible. The API mirrors a FL loop (broadcast → local fit → aggregate).
 - Swap to a real FL framework later by plugging the client `fit_one_round` and the strategy into Flower/FedML hooks.
+- Client é o cliente, o servidor é composto pela strategy.py, trigger.py (Estágio 1) e verify_df.py (Estágio 2).
